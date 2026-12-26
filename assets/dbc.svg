@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122 48" fill="none">
+  <title>DBC</title>
+  <path fill="#143f41" fill-rule="evenodd" d="M1 8Q1 5 4 5H17C45 5 45 45 17 45H4Q1 45 1 42ZM12 15V35H17C30 35 30 15 17 15Z"/>
+  <path fill="#0b8272" fill-rule="evenodd" d="M41 8Q41 5 44 5H60C76 5 77 19 69 24C80 28 77 45 61 45H44Q41 45 41 42ZM52 14V21H59C64 21 64 14 59 14ZM52 29V36H60C66 36 66 29 60 29Z"/>
+  <path fill="#e66d48" d="M113 12A21 21 0 1 0 113 38Q115 36 113 34L108 30Q106 28 104 30A10 10 0 1 1 104 20Q106 22 108 20L113 16Q115 14 113 12Z"/>
+  <path fill="#efa921" d="M115 0Q116 6 122 7Q116 8 115 14Q114 8 108 7Q114 6 115 0Z"/>
+</svg>
