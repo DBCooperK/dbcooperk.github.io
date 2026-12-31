@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fff8e9">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; font-src 'self'; style-src 'self'; script-src 'self' https://www.googletagmanager.com/gtag/js; connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'none'; form-action 'none'">
 <title>కిట్టీ బేకరీ: 3 కేకులు కలపండి · Android | DBC</title>
 <meta name="description" content="కిట్టీ బేకరీ: 3 కేకులు కలపండి — అరల్లో స్వీట్లు సర్దుతూ పిల్లిపిల్లతో కలిసి 500 పజిల్స్ పరిష్కరించండి">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -15,7 +15,9 @@
 <link rel="apple-touch-icon" href="../assets/avatar.png">
 <link rel="preload" href="../assets/baker.webp" as="image">
 <link rel="stylesheet" href="../assets/bakery.css">
-<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/privacy.css">
+<script src="../assets/metrics.js" defer></script>
+<script src="../assets/site.js?v=2" defer></script>
 <meta property="og:type" content="website"><meta property="og:site_name" content="DBC">
 <meta property="og:title" content="కిట్టీ బేకరీ: 3 కేకులు కలపండి"><meta property="og:url" content="https://dbcooperk.github.io/kitty-bakery/te-IN/">
 <meta property="og:description" content="అరల్లో స్వీట్లు సర్దుతూ పిల్లిపిల్లతో కలిసి 500 పజిల్స్ పరిష్కరించండి"><meta property="og:image" content="https://dbcooperk.github.io/kitty-bakery/assets/kitty-bakery.jpg">
@@ -148,6 +150,14 @@
 <section id="faq" class="wrap"><h2>తరచుగా అడిగే ప్రశ్నలు</h2>
 <details><summary>రోజువారీ సవాలుకు హృదయం ఖర్చవుతుందా?<svg class="i-down" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div><p>రోజువారీ సవాలును అన్‌లాక్ చేశాక ప్రతిరోజూ ఓ కొత్త పజిల్ మీ కోసం ఎదురుచూస్తుంది. ఈ సవాలు ఆడితే ఒక్క హార్ట్ కూడా ఖర్చు కాదు!</p></div></details><details><summary>ఆటలో చిక్కుకుంటే ఏ సాధనాలు ఉపయోగపడతాయి?<svg class="i-down" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div><p>అయస్కాంతంతో ఒకే రకమైన కేక్‌లను దగ్గరకు లాగండి. కాసేపు గడియారాన్ని ఆపవచ్చు లేదా స్వీట్ల స్థానాలను మార్చి కొత్త కలయికలను వెతకవచ్చు.</p></div></details>
 </section></main>
-<footer><div class="wrap"><a href="/" class="dbc" aria-label="DBC" dir="ltr"><img width="70" height="28" src="/assets/dbc.svg" alt="DBC"></a><small dir="ltr">© DBC</small><a href="https://dbcooperk.github.io/kitty-bakery-pages/te-IN.html">గోప్యతా విధానం</a><a href="mailto:dbcooperk@gmail.com" dir="ltr">dbcooperk@gmail.com</a></div></footer>
+<footer><div class="wrap"><a href="/" class="dbc" aria-label="DBC" dir="ltr"><img width="70" height="28" src="/assets/dbc.svg" alt="DBC"></a><small dir="ltr">© DBC</small><a href="https://dbcooperk.github.io/kitty-bakery-pages/te-IN.html">గోప్యతా విధానం</a><button type="button" id="site-choice" aria-controls="site-consent" aria-expanded="false" hidden>సైట్ గోప్యత</button><a href="mailto:dbcooperk@gmail.com" dir="ltr">dbcooperk@gmail.com</a></div></footer>
+<aside id="site-consent" aria-labelledby="kb-question" hidden>
+<div class="kb-message"><svg aria-hidden="true" viewBox="0 0 48 48"><path fill="#efa452" stroke="#844426" stroke-width="2.2" stroke-linejoin="round" d="M28 4A20 20 0 1 0 44 24C39 25 35 21 35 16C29 16 26 10 28 4Z"/><path fill="#ffd486" d="M24 7A16.8 16.8 0 0 0 9 32C7 19 13 14 24 10Z"/><g fill="#87462f"><circle cx="17" cy="18" r="3.4"/><circle cx="15" cy="31" r="2.4"/><circle cx="31" cy="30" r="3.8"/><circle cx="24" cy="36" r="1.6"/><circle cx="26" cy="21" r="1.8"/></g><g fill="#d94b63"><circle cx="37" cy="7" r="3"/><circle cx="43" cy="14" r="1.8"/></g></svg><div class="kb-note">
+<p id="kb-question">సందర్శనలు, సైట్ వినియోగాన్ని కొలవడానికి <bdi dir="ltr" translate="no">Google Analytics</bdi> కుకీలను అనుమతిస్తారా?</p>
+<details><summary>సైట్ గోప్యత</summary><p>పేజీలు, మూల సైట్, పరికరం, సుమారు ప్రాంతం, క్లిక్‌ల వివరాలను Google ప్రాసెస్ చేస్తుంది. ప్రకటనలు ఆఫ్‌లో ఉన్నాయి. ఎంపిక, కుకీలు 90 రోజుల వరకు ఉంటాయి. పేజీ దిగువన ఎంపికను మార్చవచ్చు.</p>
+<a href="https://policies.google.com/technologies/partner-sites?hl=te-IN" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">Google</bdi> · గోప్యతా విధానం ↗</a></details>
+</div></div>
+<div class="kb-answer"><button type="button" data-choice="no">తిరస్కరించండి</button><button type="button" data-choice="yes">అనుమతించండి</button></div>
+</aside>
 <dialog aria-label="ఆట చిత్రాలు"><div class="viewer"><button data-step="-1"><svg class="i-left" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><img alt=""><button data-step="1"><svg class="i-right" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button><button class="close" aria-label="×"><svg class="i-close" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><p aria-live="polite"></p></dialog>
 </body></html>

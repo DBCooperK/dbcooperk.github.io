@@ -63,13 +63,17 @@
       ad_user_data:'denied', ad_personalization:'denied'
     })
     tag('consent','update',{analytics_storage:'granted'})
-    tag('js',new Date())
-    tag('config',id,{
+    // Apply these defaults before JS initialization. The Google container can
+    // configure a destination itself before the explicit config command runs.
+    const options = {
       send_page_view:false, page_location:canonical, page_referrer:referrer,
       cookie_prefix:cookiePrefix, cookie_domain:'none', cookie_path:base,
       cookie_flags:'SameSite=Lax;Secure', cookie_update:false, cookie_expires:lifetime,
       allow_google_signals:false, allow_ad_personalization_signals:false
-    })
+    }
+    tag('set',options)
+    tag('js',new Date())
+    tag('config',id,options)
     measure('page_view')
     const script = document.createElement('script')
     script.async = true
@@ -90,6 +94,10 @@
     if (choice) {
       // Avoid overflowing the browser timeout for the 90-day preference.
       expiryTimer = setTimeout(sync,Math.min(2147480000,choice.expires-Date.now()+1))
+    }
+    for (const button of panel.querySelectorAll('button[data-choice]')) {
+      if (choice) button.setAttribute('aria-pressed',String((button.dataset.choice === 'yes') === allowed))
+      else button.removeAttribute('aria-pressed')
     }
     show(!choice)
     if (allowed) {
