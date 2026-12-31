@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://dbcooperk.github.io/kitty-bakery/sitemap.xml
 Sitemap: https://dbcooperk.github.io/sitemap.xml
