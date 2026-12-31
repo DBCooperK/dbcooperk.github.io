@@ -104,6 +104,34 @@
     }
   }
 
+  // Only fixed metadata and existing locale codes are used as event parameters.
+  const screens = ['shelves','bakery','collection','puzzle']
+  document.addEventListener('bakery:photo',e => {
+    if (Number.isInteger(e.detail) && screens[e.detail]) {
+      measure('screenshot_view',{screenshot_name:screens[e.detail]})
+    }
+  })
+  document.querySelector('.soon')?.addEventListener('toggle',e => {
+    if (e.currentTarget.open) measure('play_availability_open')
+  })
+  function outbound(e) {
+    const a = e.target.closest('a[href]')
+    if (!a || e.defaultPrevented || (e.type === 'auxclick' && e.button !== 1)) return
+    if (a.matches('.language [hreflang]:not([aria-current])')) {
+      if (a.origin === origin && a.pathname.startsWith(base) && /^[a-zA-Z-]{2,18}$/.test(a.lang)) {
+        measure('language_change',{target_language:a.lang})
+      }
+      return
+    }
+    // A store click is not an install. The launch-region disclosure is a different event.
+    if (a.origin === 'https://play.google.com' && a.pathname === '/store/apps/details' &&
+        new URL(a.href).searchParams.get('id') === 'com.minigame.dbdevelop.kitty.triplesort.puzzle') {
+      measure('play_store_click')
+    }
+  }
+  document.addEventListener('click',outbound)
+  document.addEventListener('auxclick',outbound)
+
   settings.hidden = false
   settings.addEventListener('click',() => {
     show(true)

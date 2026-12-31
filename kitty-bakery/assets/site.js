@@ -49,6 +49,7 @@
     const link = links[cursor]
     img.src = link.href
     img.alt = link.firstElementChild.alt
+    document.dispatchEvent(new CustomEvent('bakery:photo', {detail:cursor}))
     d.querySelector('p').textContent = img.alt
     for (const b of all('button[data-step]')){
       const j = (cursor + Number(b.dataset.step) + links.length)%links.length
